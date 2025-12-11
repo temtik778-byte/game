@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Эмоции Игра — Россия</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      text-align: center;
+      padding: 20px;
+    }
+    #menu, #game, #result {
+      display: none;
+    }
+    .btn {
+      padding: 12px 20px;
+      margin: 10px;
+      background: #0077ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .option {
+      display: block;
+      padding: 12px;
+      margin: 8px auto;
+      width: 60%;
+      background: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      border: 2px solid #0077ff;
+    }
+  </style>
+</head>
+<body>
+  <h1>🇷🇺 Эмоции Викторина</h1>
+
+  <div id="menu">
+    <h2>Выберите режим</h2>
+    <button class="btn" onclick="startGame()">Начать игру</button>
+  </div>
+
+  <div id="game">
+    <h2 id="questionNum"></h2>
+    <div id="emoji" style="font-size: 60px; margin: 20px;"></div>
+    <div id="options"></div>
+  </div>
+
+  <div id="result">
+    <h2>Ваши результаты</h2>
+    <p id="scoreText"></p>
+    <button class="btn" onclick="restart()">Играть снова</button>
+  </div>
+
+<script>
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+let questions = [
+  // Landmarks
+  {emoji: "🏠🟥", correct: "Кремль", options:["Эрмитаж","Кремль","Тадж-Махал"]},
+  {emoji: "🗼🇫🇷", correct: "Эйфелева башня", options:["Статуя Свободы","Эйфелева башня","Кремль"]},
+  {emoji: "🏛️🤍", correct: "Тадж-Махал", options:["Колизей","Тадж-Махал","Эрмитаж"]},
+  {emoji: "🗽✨", correct: "Статуя Свободы", options:["Статуя Свободы","Эйфелева башня","Кремль"]},
+
+  // Films & Series
+  {emoji: "🕷️🧑", correct: "Человек-паук", options:["Бэтмен","Человек-паук","Супермен"]},
+  {emoji: "🧒🔦👹", correct: "Очень странные дела", options:["Очень странные дела","Ведьмак","Локи"]},
+  {emoji: "🖤👧📚", correct: "Уэнсдэй", options:["Уэнсдэй","Гарри Поттер","Барби"]},
+  {emoji: "🐻🍯", correct: "Винни-Пух", options:["Маша и Медведь","Винни-Пух","Шрек"]},
+
+  // Art
+  {emoji: "😱🧍🖼️", correct: "Крик", options:["Крик","Девочка с персиками","Черный квадрат"]},
+  {emoji: "🖼️👩✨", correct: "Мона Лиза", options:["Мона Лиза","Крик","Богатыри"]}
+];
+
+questions.forEach(q => shuffle(q.options));
+
+let index = 0;
+let score = 0;
+
+function showMenu(){
+  document.getElementById("menu").style.display = "block";
+}
+
+function startGame(){
+  document.getElementById("menu").style.display = "none";
+  index = 0;
+  score = 0;
+  document.getElementById("game").style.display = "block";
+  loadQuestion();
+}
+
+function loadQuestion(){
+  let q = questions[index];
+  document.getElementById("questionNum").innerText = `Вопрос ${index+1} из 10`;
+  document.getElementById("emoji").innerText = q.emoji;
+
+  let optionsDiv = document.getElementById("options");
+  optionsDiv.innerHTML = "";
+
+  q.options.forEach(opt =>{
+    let btn = document.createElement("button");
+    btn.className = "option";
+    btn.innerText = opt;
+    btn.onclick = ()=> check(opt);
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function check(selected){
+  if(selected === questions[index].correct) score++;
+  index++;
+  if(index < questions.length){
+    loadQuestion();
+  } else {
+    endGame();
+  }
+}
+
+function endGame(){
+  document.getElementById("game").style.display = "none";
+  document.getElementById("result").style.display = "block";
+  document.getElementById("scoreText").innerText = `Вы набрали ${score} из 10`;
+}
+
+function restart(){
+  document.getElementById("result").style.display = "none";
+  startGame();
+}
+
+showMenu();
+</script>
+<p style="margin-top:40px; font-size:14px; color:#555;">Создано Абдуллой</p>
+</body>
+</html>
